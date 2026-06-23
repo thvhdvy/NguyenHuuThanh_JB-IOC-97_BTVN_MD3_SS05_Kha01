@@ -172,16 +172,16 @@ public class CourseService {
                 .toList();
     }
 
-    public List<CourseResponse> getPagedCourses(int page, int size, String sortBy, Sort.Direction direction) {
+    public Page<CourseResponse> getPagedCourses(int page, int size, String sortBy, Sort.Direction direction) {
         Pageable pageable = PageRequest.of(page, size, direction, sortBy);
         Page<Course> response = courseRepository.findAll(pageable);
-        return response.stream().map(
+        return response.map(
                 course -> new CourseResponse(
                         course.getId(),
                         course.getTitle(),
                         course.getStatus(),
                         new CourseInstructorResponse(course.getInstructor().getId(), course.getInstructor().getName())
                 )
-        ).toList();
+        );
     }
 }
